@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\user\\source\\repos\\Projects\\Projects\\Projects.csproj",
+      "projectUniqueName": "C:\\Users\\user\\Projects\\C#\\Practice\\Projects\\Projects.csproj",
       "projectName": "Projects",
-      "projectPath": "C:\\Users\\user\\source\\repos\\Projects\\Projects\\Projects.csproj",
+      "projectPath": "C:\\Users\\user\\Projects\\C#\\Practice\\Projects\\Projects.csproj",
       "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\user\\source\\repos\\Projects\\Projects\\obj\\",
+      "outputPath": "C:\\Users\\user\\Projects\\C#\\Practice\\Projects\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
