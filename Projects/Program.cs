@@ -10,7 +10,7 @@ class Program
 {
     // --- Константы конфигурации станции испытаний ---
     private const int TotalCells = 20;            // Всего аккумуляторных ячеек в партии
-    private const int ChargerSlots = 4;           // Одновременно могут заряжаться максимум 4 ячейки (ёмкость семафора)
+    private const int ChargerSlots = 4;           // Одновременно могут заряжаться максимум 4 ячейки (емкость семафора)
     private const int DiagnosticIter = 100000;    // Количество вычислений на этапе диагностики
     private const int MinChargeMs = 300;          // Минимальное время зарядки (мс)
     private const int MaxChargeMs = 900;          // Максимальное время зарядки (мс)
@@ -32,17 +32,17 @@ class Program
         // --- Примитивы синхронизации (основная суть задания) ---
         // 1. SemaphoreSlim(4, 4) — пропускает одновременно не более 4 потоков (4 слота зарядки).
         using var semaphore = new SemaphoreSlim(ChargerSlots, ChargerSlots);
-        // 2. Mutex — строгая блокировка «только 1 поток за раз» (1 общий калибровочный стенд).
+        // 2. Mutex — строгая блокировка "только 1 поток за раз" (1 общий калибровочный стенд).
         using var mutex = new Mutex();
-        // 3. CancellationTokenSource — механизм «мягкой» отмены всех задач (по Ctrl+C или таймауту).
+        // 3. CancellationTokenSource — механизм "мягкой" отмены всех задач (по Ctrl+C или таймауту).
         using var cts = new CancellationTokenSource();
-        // 4. CountdownEvent(20) — обратный счётчик: главный поток ждёт, пока все 20 ячеек вызовут Signal().
+        // 4. CountdownEvent(20) — обратный счетчик: главный поток ждет, пока все 20 ячеек вызовут Signal().
         using var countdown = new CountdownEvent(TotalCells);
 
         // Потокобезопасный словарь для сохранения результатов каждой ячейки из разных потоков
         var results = new ConcurrentDictionary<int, ProcessingResult>();
 
-        // Счётчики итогов (будут меняться из разных потоков через Interlocked.Increment)
+        // Счетчики итогов (будут меняться из разных потоков через Interlocked.Increment)
         int completedCount = 0;
         int canceledCount = 0;
         int faultedCount = 0;
@@ -50,7 +50,7 @@ class Program
         // Перехватываем нажатие Ctrl+C в консоли, чтобы вместо мгновенного обрыва аккуратно отменить все задачи
         Console.CancelKeyPress += (sender, eventArgs) =>
         {
-            eventArgs.Cancel = true; // Не даём процессу упасть сразу, хотим корректно завершить потоки
+            eventArgs.Cancel = true; // Не даем процессу упасть сразу, хотим корректно завершить потоки
             logger.LogSystem("Получен сигнал аварийной остановки (Ctrl+C)... Запрос отмены.");
             cts.Cancel(); // Сигнализируем токену отмены, что пора сворачиваться
         };
@@ -62,7 +62,7 @@ class Program
             logger.LogSystem($"Включена автоматическая отмена через {AutoCancelTimeoutMs} мс.");
         }
 
-        // Создаём массив из 20 ячеек со случайным временем зарядки и калибровки
+        // Создаем массив из 20 ячеек со случайным временем зарядки и калибровки
         var random = new Random();
         var cells = new Cell[TotalCells];
         for (int i = 0; i < TotalCells; i++)
@@ -109,7 +109,7 @@ class Program
                         ErrorMessage = cell.ErrorMessage
                     };
 
-                    // Interlocked.Increment атомарно увеличивает счётчик (безопасно при одновременном доступе из нескольких потоков)
+                    // Interlocked.Increment атомарно увеличивает счетчик (безопасно при одновременном доступе из нескольких потоков)
                     switch (cell.Status)
                     {
                         case CellStatus.Completed:
@@ -123,13 +123,13 @@ class Program
                             break;
                     }
 
-                    // Уменьшаем счётчик CountdownEvent на 1: эта ячейка полностью закончила работу
+                    // Уменьшаем счетчик CountdownEvent на 1: эта ячейка полностью закончила работу
                     countdown.Signal();
                 }
             });
         }
 
-        // Асинхронно ждём, пока все 20 ячеек отсигналят countdown.Signal()
+        // Асинхронно ждем, пока все 20 ячеек отсигналят countdown.Signal()
         bool finishedCleanly = await Task.Run(() =>
         {
             while (!countdown.IsSet)
@@ -178,7 +178,7 @@ class Program
         cell.StartTime = DateTime.Now;
         logger.Log(cell.Id, "Queued", "Ячейка поставлена в очередь");
 
-        // Если отмена уже запрошена ещё до старта — сразу выходим со статусом Canceled
+        // Если отмена уже запрошена еще до старта — сразу выходим со статусом Canceled
         if (cancellationToken.IsCancellationRequested)
         {
             cell.Status = CellStatus.Canceled;
@@ -212,7 +212,7 @@ class Program
             bool semaphoreAcquired = false;
             try
             {
-                // Блокируем поток, пока не освободится хотя бы 1 из 4 слотов зарядки (или не придёт отмена)
+                // Блокируем поток, пока не освободится хотя бы 1 из 4 слотов зарядки (или не придет отмена)
                 semaphore.Wait(cancellationToken);
                 semaphoreAcquired = true;
             }
@@ -228,7 +228,7 @@ class Program
                 cell.Status = CellStatus.Charging;
                 logger.Log(cell.Id, cell.Status.ToString(), $"Зарядка начата (длительность: {cell.ChargeDurationMs} мс)");
 
-                // Имитируем зарядку: ждём ChargeDurationMs, но если сработает cancellationToken.WaitHandle — выйдем мгновенно!
+                // Имитируем зарядку: ждем ChargeDurationMs, но если сработает cancellationToken.WaitHandle — выйдем мгновенно!
                 bool canceledDuringCharge = WaitHandle.WaitAny(new[] { cancellationToken.WaitHandle }, cell.ChargeDurationMs) == 0;
 
                 if (canceledDuringCharge || cancellationToken.IsCancellationRequested)
@@ -257,7 +257,7 @@ class Program
             bool mutexAcquired = false;
             try
             {
-                // Ждём либо освобождения мьютекса (индекс 0), либо сигнала отмены (индекс 1)
+                // Ждем либо освобождения мьютекса (индекс 0), либо сигнала отмены (индекс 1)
                 int waitIndex = WaitHandle.WaitAny(new WaitHandle[] { mutex, cancellationToken.WaitHandle });
 
                 if (waitIndex == 1 || cancellationToken.IsCancellationRequested)
@@ -265,7 +265,7 @@ class Program
                     cell.Status = CellStatus.Canceled;
                     logger.Log(cell.Id, "CalibrationWaitCanceled", "Ожидание калибровочного стенда прервано отменой");
 
-                    // Если мьютекс всё-таки успел захватиться в тот же миг, когда пришла отмена — освобождаем его
+                    // Если мьютекс все-таки успел захватиться в тот же миг, когда пришла отмена — освобождаем его
                     if (waitIndex == 0)
                     {
                         mutex.ReleaseMutex();
