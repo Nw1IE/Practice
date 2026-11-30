@@ -12,11 +12,11 @@ namespace Projects.models
     public enum CellStatus
     {
         Pending,               // Ожидает постановки в очередь
-        Diagnostics,           // Идёт этап диагностики (CPU-нагрузка)
+        Diagnostics,           // Идет этап диагностики (CPU-нагрузка)
         WaitingForCharger,     // Ожидает свободный слот зарядного устройства (SemaphoreSlim)
         Charging,              // Идёт зарядка
         WaitingForCalibration, // Ожидает свободный калибровочный стенд (Mutex)
-        Calibration,           // Идёт калибровка
+        Calibration,           // Идет калибровка
         Completed,             // Все этапы успешно завершены
         Canceled,              // Обработка прервана отменой (Ctrl+C или таймаут)
         Faulted                // Произошла необработанная ошибка
