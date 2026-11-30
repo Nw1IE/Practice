@@ -22,7 +22,7 @@ namespace Projects.StationLogger
             var timestamp = DateTime.Now.ToString("HH:mm:ss.fff");
             var threadId = Environment.CurrentManagedThreadId; // Номер текущего потока из ThreadPool
 
-            // lock не даёт двум потокам одновременно писать в Console.WriteLine (иначе строки бы склеились)
+            // lock не дает двум потокам одновременно писать в Console.WriteLine (иначе строки бы склеились)
             lock (_lockObj)
             {
                 Console.WriteLine($"[{timestamp}] [Thr-{threadId,2}] [Cell-{cellId,2}] {status,-22} | {message}");
