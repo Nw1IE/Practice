@@ -11,7 +11,7 @@ namespace Projects.models
     /// </summary>
     public class Cell
     {
-        // init означает, что свойство задаётся только при создании объекта и дальше не меняется
+        // init означает, что свойство задается только при создании объекта и дальше не меняется
         public int Id { get; init; }                    // Уникальный номер ячейки (от 1 до 20)
         public int DiagnosticIterations { get; init; }  // Сколько математических итераций делать на этапе диагностики
         public int ChargeDurationMs { get; init; }      // Длительность зарядки ячейки (в миллисекундах)
