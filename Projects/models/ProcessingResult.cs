@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace Projects.models
 {
     /// <summary>
-    /// Итоговый отчёт по обработке одной ячейки (сохраняется в ConcurrentDictionary).
+    /// Итоговый отчет по обработке одной ячейки (сохраняется в ConcurrentDictionary).
     /// </summary>
     public class ProcessingResult
     {
